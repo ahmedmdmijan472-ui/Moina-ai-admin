@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MOiNA AI Master Admin</title>
+<style>
+:root{--bg:#0b0618;--bg2:#150a2e;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--tx:#ece8ff;--mut:#9b92c4;--blue:#35d6ff;--mag:#ff3df0;--ok:#3dffb0;--bad:#ff5a7a;--warn:#ffc857}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1000px 600px at 10% -10%,#3a1d7a55,transparent),radial-gradient(800px 500px at 100% 0,#ff3df022,transparent),var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
+h1,h2,h3{margin:0 0 .5rem;font-weight:650;letter-spacing:.2px}h2{font-size:1.35rem}h3{font-size:1.05rem;color:var(--blue)}
+a{color:var(--blue)}.mut{color:var(--mut)}.sm{font-size:.82rem}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px}
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;border-right:1px solid var(--line);background:linear-gradient(180deg,#150a2ecc,#0b0618cc)}
+.brand{font-weight:800;font-size:1.2rem;padding:6px 10px 16px;background:linear-gradient(90deg,var(--blue),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mut);padding:10px 12px;border-radius:10px;cursor:pointer;font:inherit;transition:.2s}
+nav button:hover{background:#ffffff0d;color:var(--tx)}nav button.on{background:linear-gradient(90deg,#35d6ff22,#ff3df022);color:var(--tx);box-shadow:inset 2px 0 var(--mag)}
+main{padding:22px;min-width:0}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stat{padding:16px}.stat .v{font-size:1.7rem;font-weight:750;background:linear-gradient(90deg,var(--blue),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}.stat .l{color:var(--mut);font-size:.82rem}
+input,select,textarea{width:100%;background:#0e0820;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 11px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+textarea{min-height:84px;resize:vertical}input[type=checkbox]{width:auto}
+.fld{display:block;margin-bottom:10px}.fld>span{display:block;color:var(--mut);font-size:.8rem;margin-bottom:4px}.fld.sw{display:flex;gap:10px;align-items:center}.fld.sw span{margin:0;color:var(--tx)}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+button.b{background:linear-gradient(90deg,#35d6ff,#a855f7 60%,#ff3df0);color:#10061f;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:650;cursor:pointer;transition:.15s}
+button.b:hover{filter:brightness(1.12);transform:translateY(-1px)}button.b:disabled{opacity:.5;cursor:wait}
+button.g{background:#ffffff10;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer}button.g:hover{background:#ffffff1c}
+button.d{background:#ff5a7a22;color:#ff9db1;border:1px solid #ff5a7a55;border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #ffffff10;vertical-align:top;font-size:.9rem}th{color:var(--mut);font-weight:600;position:sticky;top:0;background:#150a2e}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.75rem;border:1px solid var(--line)}
+.ok{color:var(--ok);border-color:#3dffb055}.bad{color:var(--bad);border-color:#ff5a7a55}.warn{color:var(--warn);border-color:#ffc85755}.info{color:var(--blue);border-color:#35d6ff55}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:6px}.dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.bad{background:var(--bad)}
+.bar{height:10px;border-radius:99px;background:#ffffff12;overflow:hidden;margin:4px 0 10px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--mag));transition:width .6s}
+#toasts{position:fixed;right:14px;bottom:14px;display:grid;gap:8px;z-index:99;max-width:min(92vw,380px)}
+.toast{padding:11px 14px;border-radius:12px;background:#1b1036;border:1px solid var(--line);animation:in .25s}.toast.ok{border-color:var(--ok)}.toast.err{border-color:var(--bad)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+dialog{background:#150a2e;color:var(--tx);border:1px solid var(--line);border-radius:16px;max-width:min(92vw,460px);padding:20px}dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
+.login{max-width:400px;margin:9vh auto;padding:0 16px}.center{text-align:center}
+.menu{display:none}
+@media(max-width:820px){#app{grid-template-columns:1fr}nav{position:fixed;z-index:50;inset:0 25% 0 0;transform:translateX(-100%);transition:.25s;height:100vh}nav.open{transform:none}.menu{display:inline-block}main{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.qr{background:#fff;padding:8px;border-radius:12px;display:inline-block}.qr img{width:180px;height:180px;display:block}
+code{background:#ffffff10;padding:1px 6px;border-radius:6px;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="root"><div class="login center"><span class="spin"></span></div></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+"use strict";
+/* Public, safe-to-expose values (anon/publishable key only — NEVER put a service_role key here). */
+const SUPABASE_URL = "https://vjvkraaspchbekdrpsfk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-TQN3mnNVScNUJl34H_AOg_scOnSBv1";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const bdt = n => "৳" + Number(n || 0).toLocaleString("en-BD", { maximumFractionDigits: 2 });
+const dt = s => s ? new Date(s).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "—";
+let me = { role: null }, page = "dashboard", cfgVersion = null, rtState = "connecting";
+
+function toast(msg, ok = true) {
+  const t = document.createElement("div"); t.className = "toast " + (ok ? "ok" : "err"); t.textContent = msg;
+  $("#toasts").append(t); setTimeout(() => t.remove(), ok ? 3500 : 7000);
+}
+function ask(title, body, { input = null, danger = false } = {}) {
+  return new Promise(res => {
+    const d = $("#dlg");
+    d.innerHTML = `<h3>${esc(title)}</h3><p>${body}</p>${input ? `<input id="dlgIn" placeholder="${esc(input)}">` : ""}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="g" value="no">Cancel</button><button class="${danger ? "d" : "b"}" value="yes">Confirm</button></div>`;
+    d.onclose = null; d.showModal();
+    d.querySelectorAll("button").forEach(b => b.onclick = () => { const v = $("#dlgIn", d)?.value ?? ""; d.close(); res(b.value === "yes" ? (input ? v : true) : null); });
+  });
+}
+async function run(label, fn) {
+  try { const r = await fn(); if (r?.error) throw r.error; toast(label + " — saved"); return r; }
+  catch (e) { toast(label + " failed: " + (e.message || e), false); return null; }
+}
+
+/* ---------- form helpers ---------- */
+function fld(f, v) {
+  const id = "f_" + f.k, val = v?.[f.k];
+  const hint = f.h ? `<small class="mut">${esc(f.h)}</small>` : "";
+  if (f.t === "bool") return `<label class="fld sw"><input type="checkbox" id="${id}" ${val ? "checked" : ""}><span>${esc(f.l)}</span></label>`;
+  if (f.t === "select") return `<label class="fld"><span>${esc(f.l)}</span><select id="${id}">${f.o.map(o => `<option ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+  if (f.t === "area") return `<label class="fld"><span>${esc(f.l)}</span><textarea id="${id}">${esc(val)}</textarea>${hint}</label>`;
+  if (f.t === "json") return `<label class="fld"><span>${esc(f.l)} (JSON)</span><textarea id="${id}">${esc(JSON.stringify(val ?? {}, null, 1))}</textarea></label>`;
+  return `<label class="fld"><span>${esc(f.l)}</span><input id="${id}" type="${f.t === "num" ? "number" : "text"}" ${f.t === "num" ? 'step="any"' : ""} ${f.ph ? `placeholder="${esc(f.ph)}"` : ""} value="${esc(val)}">${hint}</label>`;
+}
+function readF(fields, root = document) {
+  const o = {};
+  for (const f of fields) {
+    const el = $("#f_" + f.k, root); if (!el) continue;
+    if (f.t === "bool") o[f.k] = el.checked;
+    else if (f.t === "num") o[f.k] = el.value === "" ? null : Number(el.value);
+    else if (f.t === "json") o[f.k] = JSON.parse(el.value || "{}");
+    else o[f.k] = el.value.trim() === "" ? null : el.value.trim();
+  }
+  return o;
+}
+function tbl(cols, rows, empty = "No records") {
+  if (!rows?.length) return `<p class="mut">${empty}</p>`;
+  return `<div class="tw"><table><thead><tr>${cols.map(c => `<th>${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${c.f(r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const pill = (t, c = "") => `<span class="pill ${c}">${esc(t)}</span>`;
+const stat = (l, v) => `<div class="glass stat"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`;
+const needAdmin = () => me.role === "super_admin" || me.role === "admin";
+
+/* generic "settings form → update row" card */
+function settingsCard(title, table, fields, row, match, { sensitive = false, note = "" } = {}) {
+  const id = "c" + Math.random().toString(36).slice(2, 8);
+  setTimeout(() => {
+    const root = document.getElementById(id); if (!root) return;
+    $("button.b", root).onclick = async e => {
+      let obj; try { obj = readF(fields, root); } catch (x) { return toast("Invalid JSON: " + x.message, false); }
+      if (sensitive && !(await ask("Confirm sensitive change", `You are changing <b>${esc(title)}</b>. This affects real users immediately.`))) return;
+      e.target.disabled = true;
+      const r = await run(title, () => sb.from(table).update(obj).match(match));
+      e.target.disabled = false; if (r) render();
+    };
+  });
+  return `<div class="glass" id="${id}"><h3>${esc(title)}</h3>${note ? `<p class="mut sm">${note}</p>` : ""}<div class="row">${fields.map(f => fld(f, row)).join("")}</div><button class="b" ${needAdmin() ? "" : "disabled"}>Save</button></div>`;
+}
+
+/* ---------- auth ---------- */
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return loginView();
+  await gate();
+}
+function loginView(msg = "") {
+  $("#root").innerHTML = `<div class="login"><div class="glass"><div class="brand center" style="font-size:1.6rem">MOiNA AI</div><p class="center mut">Master Admin — authorised access only</p>
+  <label class="fld"><span>Email</span><input id="em" type="email" autocomplete="username"></label>
+  <label class="fld"><span>Password</span><input id="pw" type="password" autocomplete="current-password"></label>
+  <button class="b" id="go" style="width:100%">Sign in</button><p id="lm" class="sm" style="color:var(--bad)">${esc(msg)}</p></div></div>`;
+  const go = async () => {
+    $("#go").disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+    if (error) { $("#go").disabled = false; return ($("#lm").textContent = "Sign-in failed."); }
+    gate();
+  };
+  $("#go").onclick = go; $("#pw").onkeydown = e => e.key === "Enter" && go();
+}
+async function gate() {
+  const { data, error } = await sb.rpc("my_admin_status");
+  if (error || !data?.role) { await sb.auth.signOut(); return loginView("This account is not an administrator."); }
+  me = data;
+  const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal.currentLevel !== "aal2") return mfaView(aal.nextLevel === "aal2");
+  const { data: s2 } = await sb.rpc("my_admin_status"); me = s2;
+  sb.rpc("log_admin_login", { p_event: "login", p_user_agent: navigator.userAgent });
+  shell();
+}
+async function mfaView(enrolled) {
+  const root = $("#root");
+  if (enrolled) {
+    const { data: f } = await sb.auth.mfa.listFactors(); const fac = f.totp.find(x => x.status === "verified");
+    root.innerHTML = `<div class="login"><div class="glass"><h3>Two-step verification</h3><p class="mut">Enter the 6-digit code from your authenticator app.</p><input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><br><br><button class="b" id="v" style="width:100%">Verify</button><p id="lm" class="sm" style="color:var(--bad)"></p><button class="g" id="so">Sign out</button></div></div>`;
+    $("#v").onclick = async () => {
+      const ch = await sb.auth.mfa.challenge({ factorId: fac.id });
+      const r = await sb.auth.mfa.verify({ factorId: fac.id, challengeId: ch.data?.id, code: $("#code").value.trim() });
+      r.error ? ($("#lm").textContent = "Invalid code.") : gate();
+    };
+  } else {
+    const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "MOiNA Admin " + Date.now() });
+    if (error) return loginView("Could not start 2-step setup: " + error.message);
+    root.innerHTML = `<div class="login"><div class="glass center"><h3>Set up two-step verification</h3><p class="mut">Required for admin access. Scan with Google Authenticator / Authy, then enter the code.</p><div class="qr"><img alt="QR" src="${data.totp.qr_code}"></div><p class="sm">Or enter key: <code>${esc(data.totp.secret)}</code></p><input id="code" inputmode="numeric" maxlength="6" placeholder="123456"><br><br><button class="b" id="v" style="width:100%">Activate</button><p id="lm" class="sm" style="color:var(--bad)"></p></div></div>`;
+    $("#v").onclick = async () => {
+      const ch = await sb.auth.mfa.challenge({ factorId: data.id });
+      const r = await sb.auth.mfa.verify({ factorId: data.id, challengeId: ch.data?.id, code: $("#code").value.trim() });
+      r.error ? ($("#lm").textContent = "Invalid code.") : gate();
+    };
+  }
+  $("#so")?.addEventListener("click", async () => { await sb.auth.signOut(); loginView(); });
+}
+
+/* ---------- shell / nav ---------- */
+const PAGES = [["dashboard", "Dashboard"], ["appcfg", "App Configuration"], ["payments", "Payments & Plans"], ["ai", "AI Models"], ["voice", "Voice & Avatar"], ["memory", "Memory & Personality"], ["users", "Users"], ["features", "Feature Control"], ["notify", "Announcements"], ["updates", "App Updates"], ["security", "Security & Audit"], ["guide", "Setup Guide"]];
+function shell() {
+  $("#root").innerHTML = `<div id="app"><nav id="nav"><div class="brand">MOiNA AI · Admin</div>${PAGES.map(([k, n]) => `<button data-p="${k}">${n}</button>`).join("")}<hr style="border-color:var(--line)"><div class="sm mut" style="padding:6px 12px">Role: <b>${esc(me.role)}</b></div><button id="out">Sign out</button></nav><main><div class="top"><div><button class="g menu" id="mn">☰</button> <span id="ttl"></span></div><div class="sm"><span class="dot" id="rt"></span><span id="rtt">realtime…</span> · config v<b id="cv">–</b></div></div><div id="view"><span class="spin"></span></div></main></div>`;
+  $("#mn").onclick = () => $("#nav").classList.toggle("open");
+  document.querySelectorAll("nav [data-p]").forEach(b => b.onclick = () => { page = b.dataset.p; $("#nav").classList.remove("open"); render(); });
+  $("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  realtime(); render();
+}
+function realtime() {
+  sb.channel("cfgv").on("postgres_changes", { event: "*", schema: "public", table: "config_version" }, p => { cfgVersion = p.new.version; $("#cv").textContent = cfgVersion; })
+    .subscribe(s => { const ok = s === "SUBSCRIBED"; $("#rt")?.classList.toggle("ok", ok); $("#rt")?.classList.toggle("bad", !ok); if ($("#rtt")) $("#rtt").textContent = ok ? "realtime connected" : s.toLowerCase(); });
+  sb.from("config_version").select("version").single().then(r => { cfgVersion = r.data?.version; if ($("#cv")) $("#cv").textContent = cfgVersion ?? "–"; });
+}
+async function render() {
+  document.querySelectorAll("nav [data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === page));
+  $("#ttl").innerHTML = `<h2 style="display:inline">${esc(PAGES.find(p => p[0] === page)[1])}</h2>`;
+  const v = $("#view"); v.innerHTML = `<span class="spin"></span>`;
+  try { v.innerHTML = await VIEWS[page](); } catch (e) { v.innerHTML = `<div class="glass"><b style="color:var(--bad)">Error:</b> ${esc(e.message || e)} <br><button class="g" onclick="render()">Retry</button></div>`; }
+}
+const q = async p => { const r = await p; if (r.error) throw r.error; return r.data; };
+
+/* ---------- views ---------- */
+const VIEWS = {
+  async dashboard() {
+    const t0 = performance.now();
+    const [s, logs] = await Promise.all([q(sb.rpc("admin_dashboard_stats")), q(sb.from("admin_audit_logs").select("*").order("created_at", { ascending: false }).limit(8)).catch(() => [])]);
+    const ms = Math.round(performance.now() - t0), free = Math.max(0, s.total_users - s.premium_users);
+    const tot = Math.max(1, s.approved_payments + s.pending_payments + s.rejected_payments);
+    const barr = (l, n, t, c) => `<div class="sm">${l} — <b>${n}</b></div><div class="bar"><i style="width:${(100 * n / t).toFixed(1)}%;${c ? "background:" + c : ""}"></i></div>`;
+    return `<div class="grid">${stat("Registered users", s.total_users)}${stat("Active (7 days)", s.active_users_7d)}${stat("Online now", s.online_users)}${stat("Premium users", s.premium_users)}${stat("Free users", free)}${stat("Subscription revenue", bdt(s.revenue_bdt))}${stat("Pending payments", s.pending_payments)}${stat("Approved payments", s.approved_payments)}${stat("Rejected payments", s.rejected_payments)}${stat("Active AI models", s.active_models)}${stat("Active features", s.active_features + " / " + s.total_features)}${stat("Published app version", s.app_version ? s.app_version.name + " (" + s.app_version.code + ")" : "none")}</div>
+    <div class="grid g2" style="margin-top:14px"><div class="glass"><h3>System status</h3><p><span class="dot ok"></span>Backend connection: online (${ms} ms)</p><p><span class="dot ok"></span>Supabase database: reachable</p><p><span class="dot ${rtState === "x" ? "bad" : "ok"}"></span>Config version: <b>${s.config_version}</b></p><p class="sm mut">Open support/data requests: ${s.open_requests}</p></div>
+    <div class="glass"><h3>Payments</h3>${barr("Approved", s.approved_payments, tot, "var(--ok)")}${barr("Pending", s.pending_payments, tot, "var(--warn)")}${barr("Rejected", s.rejected_payments, tot, "var(--bad)")}<h3 style="margin-top:10px">Users</h3>${barr("Premium", s.premium_users, Math.max(1, s.total_users))}${barr("Free", free, Math.max(1, s.total_users))}</div></div>
+    <div class="glass" style="margin-top:14px"><h3>Recent admin activity</h3>${tbl([{ h: "When", f: r => dt(r.created_at) }, { h: "Admin", f: r => esc(r.admin_email) }, { h: "Action", f: r => esc(r.action) }, { h: "Table", f: r => esc(r.table_name) }], logs, "No activity yet")}</div>`;
+  },
+
+  async appcfg() {
+    const c = await q(sb.from("app_config").select("*").eq("id", 1).single());
+    const F = [{ k: "app_name", l: "App name" }, { k: "app_description", l: "App description", t: "area" }, { k: "logo_url", l: "Logo URL (or upload below)" }, { k: "theme", l: "Theme (dark/light/system — blank = app default)" }, { k: "primary_color", l: "Primary colour (#RRGGBB)", ph: "#7C3AED" }, { k: "secondary_color", l: "Secondary colour (#RRGGBB)", ph: "#35D6FF" }, { k: "animations_enabled", l: "Animations enabled", t: "bool" }, { k: "welcome_message", l: "Welcome message", t: "area" }, { k: "announcement_message", l: "Announcement banner", t: "area" }, { k: "app_notice", l: "App notice", t: "area" }, { k: "home_config", l: "Home screen configuration", t: "json" }];
+    const M = [{ k: "maintenance_mode", l: "Maintenance mode ON", t: "bool" }, { k: "maintenance_message", l: "Maintenance message", t: "area" }, { k: "emergency_disable_all", l: "EMERGENCY: disable all optional features", t: "bool" }, { k: "min_supported_version_code", l: "Minimum supported version code", t: "num" }, { k: "update_notification_enabled", l: "Show update notification", t: "bool" }, { k: "free_trial_days", l: "Free trial (days, 0 = off)", t: "num" }];
+    setTimeout(() => { const u = $("#logoUp"); if (u) u.onchange = async () => { const f = u.files[0]; if (!f) return; const p = `logo/${Date.now()}-${f.name.replace(/[^\w.-]/g, "_")}`; const r = await run("Logo upload", () => sb.storage.from("app-assets").upload(p, f)); if (r) { const url = sb.storage.from("app-assets").getPublicUrl(p).data.publicUrl; await run("Logo", () => sb.from("app_config").update({ logo_url: url }).eq("id", 1)); render(); } }; });
+    return `<div class="grid g2">${settingsCard("Branding & look", "app_config", F, c, { id: 1 })}${settingsCard("Maintenance, versions & emergency", "app_config", M, c, { id: 1 }, { sensitive: true, note: "Maintenance and emergency switches reach every running app within seconds." })}</div><div class="glass" style="margin-top:14px"><h3>Logo upload</h3><input type="file" id="logoUp" accept="image/*"></div>`;
+  },
+
+  async payments() {
+    const [ps, plans, promos, tx] = await Promise.all([q(sb.from("payment_settings").select("*").order("method")), q(sb.from("subscription_plans").select("*").order("sort_order")), q(sb.from("promo_codes").select("*").order("created_at", { ascending: false })), q(sb.from("payment_transactions").select("*").order("created_at", { ascending: false }).limit(100))]);
+    const PF = [{ k: "number", l: "Wallet number (01XXXXXXXXX)" }, { k: "account_type", l: "Payment type", t: "select", o: ["personal", "merchant"] }, { k: "instructions", l: "Payment instructions shown to users", t: "area" }, { k: "enabled", l: "Enabled", t: "bool" }];
+    const PLF = [{ k: "code", l: "Code (a-z, 0-9, _)" }, { k: "name", l: "Name" }, { k: "description", l: "Description" }, { k: "duration_type", l: "Type", t: "select", o: ["monthly", "yearly", "lifetime", "custom"] }, { k: "duration_days", l: "Days (blank for lifetime)", t: "num" }, { k: "price_bdt", l: "Price (BDT ৳)", t: "num" }, { k: "discount_percent", l: "Discount %", t: "num" }, { k: "promo_label", l: "Promo label" }, { k: "sort_order", l: "Sort order", t: "num" }, { k: "is_active", l: "Active", t: "bool" }];
+    const PRF = [{ k: "code", l: "Promo code (A-Z 0-9)" }, { k: "discount_percent", l: "Discount %", t: "num" }, { k: "max_uses", l: "Max uses", t: "num" }, { k: "valid_until", l: "Valid until (YYYY-MM-DD)" }, { k: "is_active", l: "Active", t: "bool" }];
+    setTimeout(() => {
+      window.addPlan = async () => { let o; try { o = readF(PLF, $("#planForm")); } catch (e) { return toast(e.message, false); } if (o.duration_type === "lifetime") o.duration_days = null; if (await run("New plan", () => sb.from("subscription_plans").insert(o))) render(); };
+      window.addPromo = async () => { const o = readF(PRF, $("#promoForm")); if (o.code) o.code = o.code.toUpperCase(); if (await run("New promo", () => sb.from("promo_codes").insert(o))) render(); };
+      window.planEdit = async id => {
+        const p = plans.find(x => x.id === id); const np = await ask("Change price (BDT)", `New price for <b>${esc(p.name)}</b>. Existing payment records keep the price they were paid at.`, { input: String(p.price_bdt) }); if (np === null) return;
+        if (await run("Plan price", () => sb.from("subscription_plans").update({ price_bdt: Number(np) }).eq("id", id))) render();
+      };
+      window.planToggle = async (id, v) => { if (await run("Plan", () => sb.from("subscription_plans").update({ is_active: v }).eq("id", id))) render(); };
+      window.review = async (id, d) => {
+        const note = await ask(d.replace("_", " ").toUpperCase() + " payment", "Verify the Transaction ID in your bKash/Nagad app first. Optional note:", { input: "note (optional)", danger: d === "rejected" }); if (note === null) return;
+        if (await run("Payment " + d, () => sb.rpc("admin_review_payment", { p_id: id, p_decision: d, p_note: note || null }))) render();
+      };
+    });
+    const sc = { pending: "warn", approved: "ok", rejected: "bad", refund_requested: "warn", refunded: "info" };
+    return `<div class="grid g2">${ps.map(p => settingsCard((p.method === "bkash" ? "bKash" : "Nagad") + " settings", "payment_settings", PF, p, { method: p.method }, { sensitive: true, note: me.role === "super_admin" ? "Only the super admin can change wallet numbers. Numbers are never hard-coded in the app." : "Super admin only." })).join("")}</div>
+    <div class="glass" style="margin-top:14px"><h3>Transactions (manual verification)</h3><p class="sm mut">Manual verification only — no automatic bKash/Nagad API is connected, so nothing is ever auto-approved.</p>${tbl([{ h: "Date", f: r => dt(r.created_at) }, { h: "Plan", f: r => esc(r.plan_name) }, { h: "Amount", f: r => bdt(r.amount_bdt) + (r.discount_bdt > 0 ? `<br><span class="sm mut">list ${bdt(r.list_price_bdt)}</span>` : "") }, { h: "Method / TrxID", f: r => esc(r.method) + `<br><code>${esc(r.trx_id)}</code><br><span class="sm mut">from ${esc(r.sender_number)}</span>` }, { h: "Status", f: r => pill(r.status, sc[r.status]) + (r.review_note ? `<br><span class="sm mut">${esc(r.review_note)}</span>` : "") }, { h: "Action", f: r => needAdmin() ? (r.status === "pending" ? `<button class="b" onclick="review('${r.id}','approved')">Approve</button> <button class="d" onclick="review('${r.id}','rejected')">Reject</button>` : r.status === "approved" ? `<button class="g" onclick="review('${r.id}','refund_requested')">Refund req.</button> <button class="d" onclick="review('${r.id}','refunded')">Refunded</button>` : r.status === "refund_requested" ? `<button class="d" onclick="review('${r.id}','refunded')">Mark refunded</button>` : "") : "" }], tx, "No payments yet")}</div>
+    <div class="glass" style="margin-top:14px"><h3>Subscription plans</h3>${tbl([{ h: "Plan", f: r => `<b>${esc(r.name)}</b><br><code>${esc(r.code)}</code>` }, { h: "Duration", f: r => r.duration_type === "lifetime" ? "Lifetime" : r.duration_days + " days" }, { h: "Price", f: r => bdt(r.price_bdt) + (r.discount_percent > 0 ? ` <span class="pill warn">-${r.discount_percent}% → ${bdt(Math.round(r.price_bdt * (1 - r.discount_percent / 100)))}</span>` : "") }, { h: "State", f: r => r.is_active ? pill("active", "ok") : pill("off") }, { h: "", f: r => needAdmin() ? `<button class="g" onclick="planEdit('${r.id}')">Price</button> <button class="g" onclick="planToggle('${r.id}',${!r.is_active})">${r.is_active ? "Disable" : "Enable"}</button>` : "" }], plans, "No plans yet — create one below")}
+    <h3 style="margin-top:16px">New plan</h3><div id="planForm" class="row">${PLF.map(f => fld(f, { duration_type: "monthly", is_active: true, discount_percent: 0, sort_order: 0 })).join("")}</div><button class="b" onclick="addPlan()" ${needAdmin() ? "" : "disabled"}>Create plan</button></div>
+    <div class="glass" style="margin-top:14px"><h3>Promo codes</h3>${tbl([{ h: "Code", f: r => `<code>${esc(r.code)}</code>` }, { h: "Discount", f: r => r.discount_percent + "%" }, { h: "Used", f: r => r.used_count + (r.max_uses ? " / " + r.max_uses : "") }, { h: "Until", f: r => dt(r.valid_until) }, { h: "Active", f: r => r.is_active ? pill("yes", "ok") : pill("no") }], promos, "No promo codes")}<h3 style="margin-top:16px">New promo</h3><div id="promoForm" class="row">${PRF.map(f => fld(f, { is_active: true })).join("")}</div><button class="b" onclick="addPromo()" ${needAdmin() ? "" : "disabled"}>Create promo</button></div>`;
+  },
+
+  async ai() {
+    const [s, models] = await Promise.all([q(sb.from("ai_settings").select("*").eq("id", 1).single()), q(sb.from("ai_model_config").select("*").order("priority"))]);
+    const SF = [{ k: "system_prompt", l: "System prompt", t: "area" }, { k: "personality", l: "Personality", t: "area" }, { k: "default_language", l: "Default language", t: "select", o: ["bn", "en", "syl"] }, { k: "bengali_mode", l: "Bengali response mode", t: "bool" }, { k: "english_mode", l: "English response mode", t: "bool" }, { k: "sylheti_support", l: "Sylheti language support", t: "bool" }];
+    const MF = [{ k: "provider", l: "Provider", t: "select", o: ["gemini", "openai", "anthropic", "openrouter", "other"] }, { k: "model", l: "Model name" }, { k: "role", l: "Role", t: "select", o: ["primary", "secondary", "fallback", "extra"] }, { k: "priority", l: "Priority (lower = first)", t: "num" }, { k: "temperature", l: "Temperature", t: "num" }, { k: "max_tokens", l: "Max response tokens", t: "num" }, { k: "secret_name", l: "Edge-secret NAME (not the key)", ph: "GEMINI_API_KEY" }, { k: "enabled", l: "Enabled", t: "bool" }];
+    setTimeout(() => {
+      window.addModel = async () => { const o = readF(MF, $("#mForm")); if (await run("AI model", () => sb.from("ai_model_config").insert(o))) render(); };
+      window.modelToggle = async (id, v) => { if (await run("AI model", () => sb.from("ai_model_config").update({ enabled: v }).eq("id", id))) render(); };
+      window.modelDel = async id => { if (await ask("Delete model", "Remove this model configuration?", { danger: true }) && await run("Delete", () => sb.from("ai_model_config").delete().eq("id", id))) render(); };
+    });
+    return `${settingsCard("Response, language & personality", "ai_settings", SF, s, { id: 1 })}
+    <div class="glass" style="margin-top:14px"><h3>Models</h3><p class="sm mut"><b>API keys are never stored here or in the app.</b> Put the key in Supabase → Edge Functions → Secrets under the name you enter below; only a server-side function may read it. Usage statistics and API-error monitoring become available once the AI gateway Edge Function is deployed (not yet connected).</p>${tbl([{ h: "Model", f: r => `<b>${esc(r.provider)}</b> / ${esc(r.model)}` }, { h: "Role", f: r => pill(r.role, r.role === "primary" ? "info" : "") }, { h: "Prio", f: r => r.priority }, { h: "Temp / Tokens", f: r => r.temperature + " / " + r.max_tokens }, { h: "Secret", f: r => `<code>${esc(r.secret_name || "—")}</code>` }, { h: "", f: r => needAdmin() ? `<button class="g" onclick="modelToggle('${r.id}',${!r.enabled})">${r.enabled ? "Disable" : "Enable"}</button> <button class="d" onclick="modelDel('${r.id}')">Delete</button>` : "" }], models, "No models configured")}
+    <h3 style="margin-top:16px">Add model</h3><div id="mForm" class="row">${MF.map(f => fld(f, { provider: "gemini", role: "primary", priority: 100, temperature: 0.7, max_tokens: 1024, enabled: true })).join("")}</div><button class="b" onclick="addModel()" ${needAdmin() ? "" : "disabled"}>Add</button></div>`;
+  },
+
+  async voice() {
+    const [vs, av] = await Promise.all([q(sb.from("voice_config").select("*").order("id")), q(sb.from("avatar_config").select("*").order("name"))]);
+    const VF = [{ k: "enabled", l: "Enabled", t: "bool" }, { k: "is_default", l: "Default voice", t: "bool" }, { k: "voice_name", l: "Voice name / id" }, { k: "speed", l: "Speed (0.5–2)", t: "num" }, { k: "pitch", l: "Pitch (0.5–2)", t: "num" }, { k: "volume", l: "Volume (0–1)", t: "num" }, { k: "whisper_mode", l: "Whisper mode", t: "bool" }, { k: "normal_mode", l: "Normal conversation mode", t: "bool" }, { k: "online_voice", l: "Online voice", t: "bool" }, { k: "offline_voice", l: "Offline voice", t: "bool" }, { k: "notification_voice", l: "Voice notifications", t: "bool" }, { k: "emotion", l: "Emotion configuration", t: "json" }];
+    const AF = [{ k: "key", l: "Key (a-z0-9_)" }, { k: "name", l: "Name" }, { k: "asset_url", l: "Avatar file URL (.vrm)" }, { k: "enabled", l: "Enabled", t: "bool" }, { k: "is_default", l: "Default", t: "bool" }, { k: "lip_sync", l: "Lip-sync settings", t: "json" }, { k: "animation", l: "Animation settings", t: "json" }];
+    setTimeout(() => {
+      window.addAvatar = async () => { let o; try { o = readF(AF, $("#aForm")); } catch (e) { return toast(e.message, false); } if (await run("Avatar", () => sb.from("avatar_config").insert(o))) render(); };
+      window.avToggle = async (id, v) => { if (await run("Avatar", () => sb.from("avatar_config").update({ enabled: v }).eq("id", id))) render(); };
+      window.avDefault = async id => { await sb.from("avatar_config").update({ is_default: false }).eq("is_default", true); if (await run("Default avatar", () => sb.from("avatar_config").update({ is_default: true }).eq("id", id))) render(); };
+    });
+    return `<p class="sm mut">These are remote settings. A voice engine or avatar feature that needs new native code requires an app update.</p><div class="grid g2">${vs.map(v => settingsCard(v.id === "female" ? "Female voice" : "Male voice", "voice_config", VF, v, { id: v.id })).join("")}</div>
+    <div class="glass" style="margin-top:14px"><h3>Avatars</h3>${tbl([{ h: "Avatar", f: r => `<b>${esc(r.name)}</b><br><code>${esc(r.key)}</code>` }, { h: "File", f: r => esc(r.asset_url || "—") }, { h: "State", f: r => (r.enabled ? pill("enabled", "ok") : pill("off")) + (r.is_default ? " " + pill("default", "info") : "") }, { h: "", f: r => needAdmin() ? `<button class="g" onclick="avToggle('${r.id}',${!r.enabled})">${r.enabled ? "Disable" : "Enable"}</button> <button class="g" onclick="avDefault('${r.id}')">Make default</button>` : "" }], av, "No avatars")}<h3 style="margin-top:16px">Add avatar</h3><div id="aForm" class="row">${AF.map(f => fld(f, { enabled: true, lip_sync: {}, animation: {} })).join("")}</div><button class="b" onclick="addAvatar()" ${needAdmin() ? "" : "disabled"}>Add avatar</button></div>`;
+  },
+
+  async memory() {
+    const [m, reqs] = await Promise.all([q(sb.from("memory_settings").select("*").eq("id", 1).single()), q(sb.from("support_requests").select("*").in("type", ["memory_export", "memory_delete"]).order("created_at", { ascending: false }).limit(50))]);
+    const MF = [{ k: "memory_enabled", l: "Memory system enabled", t: "bool" }, { k: "cloud_memory_enabled", l: "Cloud memory", t: "bool" }, { k: "sync_enabled", l: "Memory sync", t: "bool" }, { k: "backup_enabled", l: "Memory backup", t: "bool" }, { k: "restore_enabled", l: "Memory restore", t: "bool" }, { k: "store_personal_info", l: "Allow personal information", t: "bool" }, { k: "history_retention_days", l: "Conversation retention (days, blank = keep)", t: "num" }, { k: "retention_policy", l: "Retention policy text", t: "area" }, { k: "personality", l: "Personality", t: "area" }, { k: "assistant_behavior", l: "Assistant behaviour", t: "area" }, { k: "custom_instructions", l: "Custom instructions", t: "area" }];
+    setTimeout(() => { window.fulfil = async id => { if (!await ask("Fulfil request", "Deleting memory is permanent; exporting reveals the user's private memory. Both are audit-logged.", { danger: true })) return; const r = await run("Memory request", () => sb.rpc("admin_fulfill_memory_request", { p_request_id: id })); if (r?.data?.memory) { const b = new Blob([JSON.stringify(r.data.memory, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "memory-export.json"; a.click(); } render(); }; });
+    return `${settingsCard("Memory & personality", "memory_settings", MF, m, { id: 1 })}<div class="glass" style="margin-top:14px"><h3>User export / delete requests</h3>${tbl([{ h: "Date", f: r => dt(r.created_at) }, { h: "Type", f: r => esc(r.type) }, { h: "User", f: r => `<code>${esc(r.user_id)}</code>` }, { h: "Status", f: r => pill(r.status, r.status === "done" ? "ok" : "warn") }, { h: "", f: r => needAdmin() && r.status === "open" ? `<button class="b" onclick="fulfil('${r.id}')">Fulfil</button>` : "" }], reqs, "No requests")}</div>`;
+  },
+
+  async users() {
+    setTimeout(() => {
+      const load = async () => { const r = await sb.rpc("admin_list_users", { p_search: $("#us").value.trim() || null, p_limit: 100, p_offset: 0 }); if (r.error) return toast(r.error.message, false); window._users = r.data; $("#ulist").innerHTML = tbl([{ h: "User", f: u => `<b>${esc(u.display_name || "—")}</b><br>${esc(u.email)}<br><code>${esc(u.id)}</code>` }, { h: "Joined", f: u => dt(u.created_at) }, { h: "Plan", f: u => (u.tier === "premium" ? pill(u.lifetime ? "premium · lifetime" : "premium", "ok") + `<br><span class="sm mut">until ${dt(u.premium_expires)}</span>` : pill("free")) }, { h: "Account", f: u => pill(u.account_status, u.account_status === "active" ? "ok" : "bad") }, { h: "Last seen", f: u => dt(u.last_seen_at) }, { h: "", f: u => needAdmin() ? `<button class="g" onclick="userAct('${u.id}')">Manage</button>` : "" }], r.data, "No users found"); };
+      $("#sb").onclick = load; $("#us").onkeydown = e => e.key === "Enter" && load(); load();
+      window.userAct = async id => {
+        const u = window._users.find(x => x.id === id); const d = $("#dlg");
+        d.innerHTML = `<h3>${esc(u.email)}</h3><div style="display:grid;gap:8px"><button class="b" id="a1">Grant / extend premium (days)</button><button class="b" id="a2">Grant lifetime premium</button><button class="d" id="a3">Downgrade to free</button><button class="g" id="a4">${u.account_status === "active" ? "Restrict account" : "Reactivate account"}</button><button class="d" id="a5">Ban account</button><button class="g" id="a6">Send notification</button><button class="g" id="a0">Close</button></div>`; d.showModal();
+        const act = (b, fn) => $(b, d).onclick = async () => { d.close(); await fn(); load(); };
+        act("#a0", async () => { });
+        act("#a1", async () => { const n = await ask("Extend premium", "Number of days:", { input: "30" }); if (n) await run("Premium", () => sb.rpc("admin_grant_subscription", { p_user: id, p_days: Number(n), p_lifetime: false, p_reason: "admin grant" })); });
+        act("#a2", async () => { if (await ask("Lifetime premium", "Grant lifetime premium to this user?")) await run("Premium", () => sb.rpc("admin_grant_subscription", { p_user: id, p_days: null, p_lifetime: true, p_reason: "admin lifetime" })); });
+        act("#a3", async () => { const r = await ask("Downgrade", "Cancel all active premium subscriptions?", { input: "reason", danger: true }); if (r !== null) await run("Downgrade", () => sb.rpc("admin_downgrade_user", { p_user: id, p_reason: r })); });
+        act("#a4", async () => { const r = await ask("Account status", "Reason (optional):", { input: "reason" }); if (r !== null) await run("Account", () => sb.rpc("admin_set_account_status", { p_user: id, p_status: u.account_status === "active" ? "restricted" : "active", p_reason: r || null })); });
+        act("#a5", async () => { const r = await ask("Ban account", "This blocks the user.", { input: "reason", danger: true }); if (r !== null) await run("Ban", () => sb.rpc("admin_set_account_status", { p_user: id, p_status: "banned", p_reason: r || null })); });
+        act("#a6", async () => { const t = await ask("Notification title", "Title:", { input: "title" }); if (!t) return; const b = await ask("Notification message", "Message:", { input: "message" }); if (!b) return; const me2 = (await sb.auth.getUser()).data.user.id; await run("Notification", () => sb.from("notifications").insert({ kind: "general", title: t, body: b, audience: "user", target_user_id: id, created_by: me2 })); });
+      };
+    });
+    return `<div class="glass"><div style="display:flex;gap:8px"><input id="us" placeholder="Search by email, name or user ID"><button class="b" id="sb">Search</button></div></div><div id="ulist" style="margin-top:14px"><span class="spin"></span></div>`;
+  },
+
+  async features() {
+    const f = await q(sb.from("feature_flags").select("*").order("sort_order"));
+    setTimeout(() => {
+      window.fset = async (k, patch) => { if (patch.emergency_disabled === true && !await ask("Emergency disable", "Instantly disable this feature for all users?", { danger: true })) return; if (await run("Feature", () => sb.from("feature_flags").update(patch).eq("key", k))) render(); };
+      window.fcfg = async k => { const cur = f.find(x => x.key === k); const v = await ask("Feature configuration (JSON)", esc(cur.name), { input: JSON.stringify(cur.config) }); if (v === null) return; try { JSON.parse(v); } catch { return toast("Invalid JSON", false); } window.fset(k, { config: JSON.parse(v) }); };
+      window.fnat = async (k, v) => { if (await ask("Mark app support", v ? "Confirm the Android app really implements this feature (code + permissions)." : "Mark as not supported?") && await run("Support flag", () => sb.from("feature_flags").update({ native_ready: v, ...(v ? {} : { enabled: false }) }).eq("key", k))) render(); };
+    });
+    return `<p class="sm mut">A feature that needs native Android code/permissions cannot be switched on until the app support flag is confirmed — no fake switches.</p>${tbl([{ h: "Feature", f: r => `<b>${esc(r.name)}</b><br><span class="sm mut">${esc(r.description)}</span>` }, { h: "On", f: r => `<input type="checkbox" ${r.enabled ? "checked" : ""} ${needAdmin() && r.native_ready ? "" : "disabled"} onchange="fset('${r.key}',{enabled:this.checked})">` }, { h: "Tier", f: r => `<select ${needAdmin() ? "" : "disabled"} onchange="fset('${r.key}',{tier:this.value})"><option ${r.tier === "free" ? "selected" : ""}>free</option><option ${r.tier === "premium" ? "selected" : ""}>premium</option></select>` }, { h: "Access", f: r => `<select ${needAdmin() ? "" : "disabled"} onchange="fset('${r.key}',{availability:this.value})">${["all", "beta", "admins"].map(o => `<option ${r.availability === o ? "selected" : ""}>${o}</option>`).join("")}</select>` }, { h: "App support", f: r => (r.native_ready ? pill("ready", "ok") : pill(r.requires_native ? "needs app update" : "unverified", "warn")) + (me.role === "super_admin" ? `<br><button class="g" onclick="fnat('${r.key}',${!r.native_ready})">${r.native_ready ? "Unmark" : "Mark ready"}</button>` : "") }, { h: "Kill", f: r => needAdmin() ? `<button class="${r.emergency_disabled ? "b" : "d"}" onclick="fset('${r.key}',{emergency_disabled:${!r.emergency_disabled}})">${r.emergency_disabled ? "Restore" : "Emergency off"}</button> <button class="g" onclick="fcfg('${r.key}')">Config</button>` : "" }], f)}`;
+  },
+
+  async notify() {
+    const [n, a] = await Promise.all([q(sb.from("notifications").select("*").order("created_at", { ascending: false }).limit(50)), q(sb.from("announcements").select("*").order("created_at", { ascending: false }).limit(50))]);
+    const kinds = ["general", "update", "maintenance", "offer", "feature", "alert"];
+    const NF = [{ k: "kind", l: "Type", t: "select", o: kinds }, { k: "audience", l: "Audience", t: "select", o: ["all", "premium", "free"] }, { k: "title", l: "Title" }, { k: "body", l: "Description", t: "area" }, { k: "image_url", l: "Image URL" }, { k: "scheduled_at", l: "Send at (ISO, blank = now)", ph: "2026-12-10T09:00:00+06:00" }];
+    const AF = [{ k: "kind", l: "Type", t: "select", o: kinds }, { k: "title", l: "Title" }, { k: "body", l: "Body", t: "area" }, { k: "image_url", l: "Image URL" }, { k: "ends_at", l: "Ends at (ISO, blank = never)" }, { k: "is_active", l: "Active", t: "bool" }];
+    setTimeout(() => {
+      window.sendN = async () => { const o = readF(NF, $("#nForm")); if (!o.scheduled_at) delete o.scheduled_at; o.created_by = (await sb.auth.getUser()).data.user.id; if (!await ask("Send notification", `Send to <b>${esc(o.audience)}</b> users?`)) return; if (await run("Notification", () => sb.from("notifications").insert(o))) render(); };
+      window.sendA = async () => { const o = readF(AF, $("#aForm")); if (!o.ends_at) delete o.ends_at; o.created_by = (await sb.auth.getUser()).data.user.id; if (await run("Announcement", () => sb.from("announcements").insert(o))) render(); };
+      window.annT = async (id, v) => { if (await run("Announcement", () => sb.from("announcements").update({ is_active: v }).eq("id", id))) render(); };
+    });
+    return `<p class="sm mut">Delivered inside the app (the app polls <code>my_notifications</code> and listens to realtime). System push when the app is closed needs Firebase Cloud Messaging — not connected.</p><div class="grid g2"><div class="glass"><h3>New notification</h3><div id="nForm">${NF.map(f => fld(f, {})).join("")}</div><button class="b" onclick="sendN()" ${needAdmin() ? "" : "disabled"}>Send</button></div><div class="glass"><h3>New announcement (banner/card)</h3><div id="aForm">${AF.map(f => fld(f, { is_active: true })).join("")}</div><button class="b" onclick="sendA()" ${needAdmin() ? "" : "disabled"}>Publish</button></div></div>
+    <div class="glass" style="margin-top:14px"><h3>Notifications sent</h3>${tbl([{ h: "When", f: r => dt(r.scheduled_at) }, { h: "Type", f: r => esc(r.kind) }, { h: "Audience", f: r => esc(r.audience) }, { h: "Title", f: r => esc(r.title) }], n)}</div>
+    <div class="glass" style="margin-top:14px"><h3>Announcements</h3>${tbl([{ h: "Title", f: r => esc(r.title) }, { h: "Type", f: r => esc(r.kind) }, { h: "State", f: r => r.is_active ? pill("live", "ok") : pill("off") }, { h: "", f: r => needAdmin() ? `<button class="g" onclick="annT('${r.id}',${!r.is_active})">${r.is_active ? "Turn off" : "Turn on"}</button>` : "" }], a)}</div>`;
+  },
+
+  async updates() {
+    const v = await q(sb.from("app_versions").select("*").order("version_code", { ascending: false }));
+    const VF = [{ k: "version_name", l: "Version name (e.g. 1.2.0)" }, { k: "version_code", l: "Version code (integer)", t: "num" }, { k: "release_notes", l: "Release notes", t: "area" }, { k: "force_update", l: "Force update", t: "bool" }, { k: "min_supported_code", l: "Minimum supported version code", t: "num" }];
+    setTimeout(() => {
+      window.upload = async () => {
+        const file = $("#apk").files[0]; let o; try { o = readF(VF, $("#vForm")); } catch (e) { return toast(e.message, false); }
+        if (!file || !o.version_name || !o.version_code) return toast("Choose an APK and fill version name + code", false);
+        if (!/\.apk$/i.test(file.name)) return toast("File must be an .apk", false);
+        const st = $("#upst"); st.textContent = "Calculating SHA-256…";
+        try {
+          const buf = await file.arrayBuffer(); const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join("");
+          st.textContent = "Uploading…"; const path = `v${o.version_code}/MOiNA-${o.version_name}.apk`;
+          const up = await sb.storage.from("app-releases").upload(path, file, { upsert: true, contentType: "application/vnd.android.package-archive" }); if (up.error) throw up.error;
+          const url = sb.storage.from("app-releases").getPublicUrl(path).data.publicUrl;
+          st.textContent = "Verifying download URL…";
+          const chk = await fetch(url, { cache: "no-store" }); const ok = chk.ok && (await chk.arrayBuffer().then(async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("")) === h);
+          const row = { ...o, storage_path: path, download_url: url, sha256: h, file_size: file.size, verified_status: ok ? "ok" : "failed", verified_at: new Date().toISOString(), status: "draft", created_by: (await sb.auth.getUser()).data.user.id };
+          const r = await sb.from("app_versions").insert(row); if (r.error) throw r.error;
+          st.textContent = ok ? "Uploaded and verified ✔ — publish it below." : "Uploaded but verification FAILED — cannot be published."; toast(ok ? "APK verified" : "Verification failed", ok); render();
+        } catch (e) { st.textContent = ""; toast("Upload failed: " + (e.message || e), false); }
+      };
+      window.pubV = async (id, name) => { if (!await ask("Publish release", `Publish <b>${esc(name)}</b> to all users?`)) return; await sb.from("app_versions").update({ status: "archived" }).eq("status", "published"); if (await run("Release", () => sb.from("app_versions").update({ status: "published", published_at: new Date().toISOString() }).eq("id", id))) render(); };
+      window.forceV = async (id, val) => { if (await run("Force update", () => sb.from("app_versions").update({ force_update: val }).eq("id", id))) render(); };
+    });
+    return `<div class="glass"><h3>Upload new APK</h3><div id="vForm" class="row">${VF.map(f => fld(f, {})).join("")}</div><label class="fld"><span>APK file</span><input type="file" id="apk" accept=".apk"></label><button class="b" onclick="upload()" ${needAdmin() ? "" : "disabled"}>Upload &amp; verify</button> <span id="upst" class="sm mut"></span><p class="sm mut">The panel computes the SHA-256, uploads, re-downloads the public URL and compares hashes. Only a verified release can be published. The app must check the SHA-256 before installing.</p></div>
+    <div class="glass" style="margin-top:14px"><h3>Release history</h3>${tbl([{ h: "Version", f: r => `<b>${esc(r.version_name)}</b> (${r.version_code})` }, { h: "Status", f: r => pill(r.status, r.status === "published" ? "ok" : "") + " " + pill(r.verified_status, r.verified_status === "ok" ? "ok" : "bad") + (r.force_update ? " " + pill("force", "warn") : "") }, { h: "Size / SHA-256", f: r => (r.file_size ? (r.file_size / 1048576).toFixed(1) + " MB" : "—") + `<br><code>${esc((r.sha256 || "").slice(0, 16))}…</code>` }, { h: "Download", f: r => r.download_url ? `<a href="${esc(r.download_url)}" target="_blank" rel="noopener">link</a>` : "—" }, { h: "", f: r => needAdmin() ? (r.status !== "published" && r.verified_status === "ok" ? `<button class="b" onclick="pubV('${r.id}','${esc(r.version_name)}')">Publish</button> ` : "") + `<button class="g" onclick="forceV('${r.id}',${!r.force_update})">${r.force_update ? "Optional" : "Force"}</button>` : "" }], v, "No releases yet")}</div>`;
+  },
+
+  async guide() {
+    return `<div class="glass"><h3>What the panel can and cannot change</h3>
+    <p><b>Changes instantly in the app (config only):</b> plan prices &amp; discounts, bKash/Nagad numbers, feature on/off &amp; free/premium, theme &amp; colours, app name/logo/text, maintenance, announcements, update notice, AI model/prompt/temperature, voice &amp; avatar settings, memory settings, premium grants.</p>
+    <p><b>Needs an app update (new code/permission):</b> a brand-new screen or feature, wake word, camera AI, app control, screen-aware, offline voice, push when the app is closed, automatic bKash/Nagad verification. The app only follows these settings after the app code reads <code>get_app_config</code>.</p>
+    <h3>App must call</h3>
+    <p><code>get_app_config</code> (all config) · realtime on <code>config_version</code> (refresh) · <code>my_entitlement</code> (premium) · <code>submit_payment</code> · <code>my_notifications</code> · <code>app_heartbeat</code> · <code>start_trial</code> · <code>request_data_action</code></p>
+    <h3>First-time admin setup</h3>
+    <p>1) Supabase → Authentication → Add user (your email). 2) SQL editor: <code>insert into public.admin_users(user_id,role) select id,'super_admin' from auth.users where email='YOUR_EMAIL';</code> 3) Sign in here and scan the 2-step QR.</p>
+    <p class="sm mut">AI API keys must live only in Supabase Edge Function secrets. Never put a service_role key in this file.</p></div>`;
+  },
+  async security() {
+    const [au, lh, al, rq] = await Promise.all([q(sb.from("admin_users").select("*")).catch(() => []), q(sb.from("admin_login_history").select("*").order("created_at", { ascending: false }).limit(20)), q(sb.from("admin_audit_logs").select("*").order("created_at", { ascending: false }).limit(150)).catch(() => []), q(sb.from("support_requests").select("*").not("type", "in", "(memory_export,memory_delete)").order("created_at", { ascending: false }).limit(30))]);
+    setTimeout(() => {
+      window.pwChange = async () => { const p = await ask("Change password", "New password (min 10 characters):", { input: "new password" }); if (!p) return; if (p.length < 10) return toast("Too short", false); await run("Password", () => sb.auth.updateUser({ password: p })); };
+      window.revoke = async () => { if (await ask("Sign out other sessions", "All other devices will be signed out.", { danger: true })) await run("Sessions revoked", () => sb.auth.signOut({ scope: "others" })); };
+      window.reqDone = async (id, st) => { if (await run("Request", () => sb.from("support_requests").update({ status: st, handled_by: null }).eq("id", id))) render(); };
+    });
+    return `<div class="grid g2"><div class="glass"><h3>Your session</h3><p>Role: <b>${esc(me.role)}</b> · 2-step verified</p><button class="b" onclick="pwChange()">Change password</button> <button class="d" onclick="revoke()">Sign out other sessions</button></div><div class="glass"><h3>Administrators</h3>${tbl([{ h: "User ID", f: r => `<code>${esc(r.user_id)}</code>` }, { h: "Role", f: r => esc(r.role) }, { h: "Active", f: r => r.is_active ? "yes" : "no" }], au, "Super-admin only")}<p class="sm mut">Admin rights exist only in the server-side <code>admin_users</code> table, never in user metadata.</p></div></div>
+    <div class="glass" style="margin-top:14px"><h3>Support requests</h3>${tbl([{ h: "Date", f: r => dt(r.created_at) }, { h: "Type", f: r => esc(r.type) }, { h: "Message", f: r => esc(r.message) }, { h: "Status", f: r => pill(r.status, r.status === "done" ? "ok" : "warn") }, { h: "", f: r => r.status === "open" ? `<button class="g" onclick="reqDone('${r.id}','done')">Done</button> <button class="g" onclick="reqDone('${r.id}','rejected')">Reject</button>` : "" }], rq, "None")}</div>
+    <div class="glass" style="margin-top:14px"><h3>Login history</h3>${tbl([{ h: "When", f: r => dt(r.created_at) }, { h: "Event", f: r => esc(r.event) }, { h: "Device", f: r => `<span class="sm">${esc(r.user_agent)}</span>` }], lh)}</div>
+    <div class="glass" style="margin-top:14px"><h3>Audit log (append-only)</h3>${tbl([{ h: "When", f: r => dt(r.created_at) }, { h: "Admin", f: r => esc(r.admin_email) }, { h: "Action", f: r => esc(r.action) }, { h: "Table", f: r => esc(r.table_name) }, { h: "Record", f: r => `<code>${esc(r.record_id)}</code>` }, { h: "Change", f: r => `<details><summary class="sm">view</summary><pre class="sm" style="white-space:pre-wrap;max-width:420px">${esc(JSON.stringify({ old: r.old_data, new: r.new_data }, null, 1))}</pre></details>` }], al, "No entries")}</div>`;
+  }
+};
+
+sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT" && me.role) { me = { role: null }; loginView(); } });
+boot();
+</script>
+</body>
+</html>
